@@ -87,10 +87,12 @@ dialog h2{font:700 34px/1 Caveat,cursive;margin:18px 0 6px}dialog p{padding:0 8p
 #play{position:relative;width:min(100%,440px);height:clamp(280px,40vh,300px)}
 #play button{position:absolute;left:50%;top:44%;translate:-50% -50%;width:max-content;white-space:nowrap}
 #yes{transition:scale .3s cubic-bezier(.2,1.4,.4,1),transform .25s,filter .25s}#no{transition:left .24s cubic-bezier(.2,.9,.3,1),top .24s cubic-bezier(.2,.9,.3,1);touch-action:none}
+.lan::before{content:"";position:absolute;left:50%;top:58%;width:420%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,#ffc27a38,#ff9f5a12 48%,#ff9f5a00)}.lan svg{position:relative}
+#glim{position:absolute;left:50%;bottom:0;width:min(72vw,38vh,360px);translate:-50%;animation:bob 6s infinite alternate ease-in-out;transform-origin:50% 60%;overflow:visible;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.lan{opacity:.9;translate:0 -10vh}}
 </style></head><body data-s="intro">
 <div id="scene" aria-hidden="true">
-<div id="moon"></div><canvas id="gl"></canvas>
+<div id="moon"></div><canvas id="gl"></canvas><canvas id="meteors" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
 <div class="layer" data-p="7" id="lans"></div>
 <div class="layer" data-p="13"><svg id="boat" viewBox="0 0 320 330"><defs>
 <linearGradient id="wood" x2=".25" y2="1"><stop stop-color="#b57250"/><stop offset=".45" stop-color="#7a4028"/><stop offset="1" stop-color="#2b120d"/></linearGradient>
@@ -104,6 +106,9 @@ dialog h2{font:700 34px/1 Caveat,cursive;margin:18px 0 6px}dialog p{padding:0 8p
 <radialGradient id="lamp"><stop stop-color="#fff2cf"/><stop offset=".6" stop-color="#ffc878"/><stop offset="1" stop-color="#d9823f"/></radialGradient><radialGradient id="pool"><stop stop-color="#ffd089" stop-opacity=".34"/><stop offset="1" stop-color="#ffd089" stop-opacity="0"/></radialGradient>
 <filter id="rip" x="-10%" width="120%"><feTurbulence type="fractalNoise" baseFrequency=".008 .13" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="15" xChannelSelector="R"/></filter>
 <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".62"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="fm" maskUnits="userSpaceOnUse" x="-20" y="196" width="360" height="134"><rect x="-20" y="196" width="360" height="134" fill="url(#fade)"/></mask>
+<linearGradient id="rmW" gradientUnits="userSpaceOnUse" x1="232" y1="70" x2="196" y2="84"><stop stop-color="#ffd59a"/><stop offset="1" stop-color="#ffb870" stop-opacity="0"/></linearGradient><linearGradient id="rmM" x2=".25" y2="1"><stop stop-color="#fff1df"/><stop offset=".6" stop-color="#ffe0cb" stop-opacity=".35"/><stop offset="1" stop-color="#ffe0cb" stop-opacity="0"/></linearGradient>
+<radialGradient id="hl" gradientUnits="userSpaceOnUse" cx="268" cy="118" r="118"><stop stop-color="#ffbe7a" stop-opacity=".42"/><stop offset=".45" stop-color="#ff9d5c" stop-opacity=".14"/><stop offset="1" stop-color="#ff9d5c" stop-opacity="0"/></radialGradient><radialGradient id="ao"><stop stop-color="#0c0504" stop-opacity=".62"/><stop offset="1" stop-color="#0c0504" stop-opacity="0"/></radialGradient><linearGradient id="keel" x2="0" y2="1"><stop offset=".35" stop-color="#0a0506" stop-opacity="0"/><stop offset="1" stop-color="#07090c" stop-opacity=".5"/></linearGradient>
+<clipPath id="fig"><path d="M170 58Q168 32 194 31Q221 33 219 60Q218 78 207 82Q195 86 182 81Q171 75 170 58Z"/><path d="M108 76Q107 46 137 45Q166 47 163 80Q168 118 156 138L112 138Q102 108 108 76Z"/><path d="M162 162Q158 96 192 90Q230 94 229 162Z"/><path d="M96 162Q92 106 128 99Q168 102 167 162Z"/></clipPath>
 <g id="b">
 <path d="M14 134Q160 108 306 134Q160 172 14 134Z" fill="url(#inn)"/><path d="M14 134Q160 108 306 134" fill="none" stroke="#9c6243" stroke-width="4"/>
 <circle cx="268" cy="78" r="62" fill="url(#pool)"/>
@@ -115,13 +120,15 @@ dialog h2{font:700 34px/1 Caveat,cursive;margin:18px 0 6px}dialog p{padding:0 8p
 <path d="M108 76Q107 46 137 45Q166 47 163 80Q168 118 156 138Q147 134 143 142Q135 134 128 143Q121 134 112 138Q102 108 108 76Z" fill="url(#hair)"/><g fill="none" stroke-linecap="round"><g stroke="#c08a70" stroke-opacity=".45" stroke-width="1.200"><path d="M114 70Q109 100 116 132M119 58Q113 96 122 134M127 51Q121 92 129 136"/></g><g stroke="#120807" stroke-opacity=".4" stroke-width="1.500"><path d="M138 49Q138 92 138 134M147 52Q152 92 146 133M155 62Q160 98 153 132"/></g></g>
 <path d="M136 63Q121 51 119 64Q121 76 136 66Q151 76 153 64Q151 51 136 63Z" fill="#f7e6d3"/><path d="M136 65Q147 72 153 64Q151 75 136 67Q121 76 119 64Q125 71 136 65Z" fill="#b99c88"/><circle cx="136" cy="65" r="3.500" fill="#fffaf2"/>
 <path d="M213 112Q194 144 144 139Q135 131 143 126Q178 128 194 104Z" fill="url(#knit)"/><path d="M143 126Q178 128 194 104" fill="none" stroke="#fff6e8" stroke-opacity=".6"/><path d="M143 125Q131 123 130 131Q132 139 144 139Z" fill="url(#skin)"/>
+<g fill="none" stroke-linecap="round" clip-path="url(#fig)"><g stroke="url(#rmM)"><path d="M109.500 80Q107.500 47 137 46Q158 47 162 66" stroke-width="5" stroke-opacity=".16"/><path d="M109 78Q107.500 46.500 137 45.800Q159 47 162.300 68" stroke-width="1.500" stroke-opacity=".7"/><path d="M171 60Q169 33 194 32Q208 33 214 41" stroke-width="1.500" stroke-opacity=".6"/><path d="M97.500 156Q95 112 112 103" stroke-width="1.400" stroke-opacity=".5"/></g><g stroke="url(#rmW)"><path d="M207 35Q219.500 42 217.800 61Q216.500 76 206 81" stroke-width="5" stroke-opacity=".2"/><path d="M205 34Q219.800 41 218.300 60Q217 77 206.500 81.300" stroke-width="1.700" stroke-opacity=".9"/><path d="M212 97Q227.500 108 228 160" stroke-width="6" stroke-opacity=".2"/><path d="M210 95.500Q228 106 228.300 160" stroke-width="1.700" stroke-opacity=".85"/></g></g>
+<ellipse cx="166" cy="112" rx="9" ry="32" fill="url(#ao)" opacity=".55"/><ellipse cx="162" cy="160" rx="92" ry="25" fill="url(#ao)"/>
 <path d="M16 138Q160 172 304 138Q296 186 246 205H76Q24 188 16 138Z" fill="url(#wood)"/>
 <g fill="none"><g stroke="#210d08" stroke-opacity=".6" stroke-width="1.600"><path d="M22 157Q160 190 298 157M33 174Q160 203 287 174M50 190Q160 211 270 190"/></g><g stroke="#e9ac86" stroke-opacity=".25"><path d="M22 159Q160 192 298 159M33 176Q160 205 287 176"/></g></g>
-<path d="M12 131Q160 166 308 131L306 142Q160 178 14 142Z" fill="url(#rail)"/><path d="M12 132Q160 167 308 132" fill="none" stroke="#ffe0c2" stroke-opacity=".7" stroke-width="1.300"/><g fill="#3d1d13"><circle cx="50" cy="146" r="1.500"/><circle cx="100" cy="153.500" r="1.500"/><circle cx="160" cy="157" r="1.500"/><circle cx="220" cy="153.500" r="1.500"/><circle cx="270" cy="146" r="1.500"/></g>
+<path d="M16 138Q160 172 304 138Q296 186 246 205H76Q24 188 16 138Z" fill="url(#keel)"/><path d="M16 145Q160 181 304 145" fill="none" stroke="#120604" stroke-opacity=".32" stroke-width="7"/><path d="M16 138Q160 172 304 138Q296 186 246 205H76Q24 188 16 138Z" fill="url(#hl)"/><path d="M12 131Q160 166 308 131L306 142Q160 178 14 142Z" fill="url(#rail)"/><path d="M12 131Q160 166 308 131L306 142Q160 178 14 142Z" fill="url(#hl)"/><path d="M12 132Q160 167 308 132" fill="none" stroke="#ffe0c2" stroke-opacity=".7" stroke-width="1.300"/><g fill="#3d1d13"><circle cx="50" cy="146" r="1.500"/><circle cx="100" cy="153.500" r="1.500"/><circle cx="160" cy="157" r="1.500"/><circle cx="220" cy="153.500" r="1.500"/><circle cx="270" cy="146" r="1.500"/></g>
 </g></defs>
 <g mask="url(#fm)"><g filter="url(#rip)"><use href="#b" transform="translate(0 404) scale(1 -1)"/></g></g>
 <ellipse cx="160" cy="206" rx="112" ry="7" fill="#020b0f" opacity=".6"/><use href="#b"/>
-<g fill="none" stroke="#ffe6d2" stroke-linecap="round"><path d="M66 204Q160 216 254 204" stroke-opacity=".4" stroke-width="1.500"/><path d="M40 210Q160 228 284 209" stroke-opacity=".18"/></g></svg></div>
+<g fill="none" stroke="#ffe6d2" stroke-linecap="round"><path d="M66 204Q160 216 254 204" stroke-opacity=".4" stroke-width="1.500"/><path d="M40 210Q160 228 284 209" stroke-opacity=".18"/></g></svg><svg id="glim" viewBox="0 0 320 330"><defs><radialGradient id="gm"><stop stop-color="#ffe2ad" stop-opacity=".62"/><stop offset=".2" stop-color="#ffc479" stop-opacity=".3"/><stop offset=".55" stop-color="#ffab5e" stop-opacity=".08"/><stop offset="1" stop-color="#ffab5e" stop-opacity="0"/></radialGradient></defs><circle cx="268" cy="75" r="58" fill="url(#gm)"/></svg></div>
 <div class="layer" data-p="30"><svg id="reeds" viewBox="0 0 800 300" preserveAspectRatio="none"></svg></div>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -246,7 +253,7 @@ $('yes').onclick=()=>go('end');
 $('again').onclick=()=>{S={stage:'intro',got:[],n:0};runs=0;at=-1;$('no').style.left='50%';$('no').style.top='76%';$('yes').style.scale=1;$('tease').textContent='Choose wisely. Try putting no 🤭';$('note').textContent="There's a lot in here.";$('nc').textContent='Tap the jar to pull one out';$('toScratch').hidden=true;paint();go('intro')};
 
 /* ---- the lake: sky, moon, hills and water painted live by the graphics chip ---- */
-const FS=`precision highp float;uniform vec2 res,par;uniform vec3 moon;uniform float t;const float W=.26;
+const FS=`precision highp float;uniform vec2 res,par;uniform vec3 moon;uniform float t;uniform vec3 lan[7];const float W=.26;
 float H(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+1.),f.x),f.y);}
 float F(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*N(p);p=p*2.03+17.;a*=.5;}return s;}
@@ -254,38 +261,56 @@ float C(vec2 p){vec2 i=floor(p),f=fract(p);float s=0.;for(int y=-1;y<=1;y++)for(
 float hgt(vec2 s){return F(s*4.)*.10+C(s*2.6)*.16+C(s*6.+3.)*.07;}
 vec3 lune(vec2 q){float z=sqrt(max(0.,1.-dot(q,q)));vec2 s=q/(.6+.4*z),L=vec2(-.6,.8);
  vec3 c=mix(vec3(1.,.94,.875),vec3(.93,.73,.66),smoothstep(.42,.72,F(s*1.7+4.))*.62);
- c*=1.+clamp((hgt(s)-hgt(s+L*.02))*2.6,-.13,.09);return c*mix(.74,1.,sqrt(z))*(.95+.09*dot(q,L));}
+ c*=1.+clamp((hgt(s)-hgt(s+L*.02))*2.6,-.13,.09);
+ /* fine grain, warm on the lit side and cool on the far one, with a mother-of-pearl shift towards the edge */
+ c*=1.+(N(s*38.)-.5)*.04+(N(s*86.)-.5)*.025;c*=mix(vec3(.965,.985,1.02),vec3(1.035,1.015,.975),smoothstep(-.9,.55,dot(q,L)));
+ float e=1.-z;c+=mix(vec3(.050,-.012,.018),vec3(-.035,.012,.040),.5+.5*sin(e*8.+q.x*2.2-q.y*1.4))*smoothstep(.15,.9,e)*.7;
+ return c*mix(.74,1.,sqrt(z))*(.95+.09*dot(q,L));}
 vec3 sky(vec2 p){float e=clamp((p.y-W)/(1.-W),0.,1.);vec3 c=mix(vec3(.74,.49,.43),vec3(.20,.36,.39),smoothstep(0.,.20,e));c=mix(c,vec3(.045,.20,.25),smoothstep(.12,.5,e));c=mix(c,vec3(.012,.055,.08),smoothstep(.42,1.,e));
- float d=length(p-moon.xy)/moon.z;c+=vec3(1.,.74,.62)*(.17*exp(-max(d-1.,0.)*4.2)+.035*exp(-max(d-1.,0.)*1.1));return c;}
+ float d=length(p-moon.xy)/moon.z;c+=vec3(1.,.74,.62)*(.17*exp(-max(d-1.,0.)*4.2)+.035*exp(-max(d-1.,0.)*1.1));c+=vec3(1.,.88,.76)*(.05*exp(-max(d-1.,0.)*15.)+.009*exp(-pow((d-1.5)*5.5,2.)));return c;}
 float ridge(float x,float k,float o){return N(vec2(x*k+o,o))*.6+N(vec2(x*k*2.3+o,o+9.))*.28+N(vec2(x*k*6.+o,o+4.))*.10;}
 vec3 above(vec2 p,float fine){vec3 c=sky(p);float d=length(p-moon.xy);
- if(fine>.5){vec2 g=p*vec2(58.),i=floor(g);float h=H(i);vec2 o=fract(g)-.2-.6*vec2(H(i+3.),H(i+8.));if(h>.86)c+=vec3(1.,.95,.88)*smoothstep(.085,.0,length(o))*(h-.8)*5.*(.7+.3*sin(t*1.3+h*90.))*smoothstep(.42,.7,p.y);
-  float cl=F(vec2(p.x*2.2+t*.006,p.y*9.));c=mix(c,c*1.12+vec3(.09,.06,.055),smoothstep(.5,.8,cl)*.55*smoothstep(.34,.5,p.y)*(1.-smoothstep(.6,.9,p.y)));}
- vec2 q=(p-moon.xy)/moon.z;float a=smoothstep(1.,1.-2.5/(moon.z*res.y),length(q));if(a>0.)c=mix(c,fine>.5?lune(q):vec3(.98,.86,.78),a);
+ if(fine>.5){  float cl=F(vec2(p.x*2.2+t*.006,p.y*9.));c=mix(c,c*1.12+vec3(.09,.06,.055),smoothstep(.5,.8,cl)*.55*smoothstep(.34,.5,p.y)*(1.-smoothstep(.6,.9,p.y)));
+  /* drifting haze: blue-teal high up, catching the moonlight where it passes close by */
+  float hz=smoothstep(.40,.80,F(vec2(p.x*1.25-t*.005+cl*.9,p.y*4.4+cl*.7)));c=mix(c,c*1.05+vec3(.010,.050,.066),hz*.5*smoothstep(.34,.55,p.y)*(1.-smoothstep(.84,1.02,p.y)));
+  c+=vec3(1.,.82,.68)*hz*.055*exp(-max(d-1.,0.)*3.4)*(1.-.6*smoothstep(.6,1.,p.y));c*=.965+.07*cl;}
+ vec2 q=(p-moon.xy)/moon.z;float a=smoothstep(1.,1.-2.5/(moon.z*res.y),length(q));if(a>0.)c=mix(c,fine>.5?lune(q):vec3(.98,.86,.78),a);c=mix(c,vec3(.80,.60,.54),.42*a*exp(-max(p.y-W-.09,0.)*11.));
  float x=p.x-res.x/res.y*.5;vec3 fog=vec3(.70,.49,.44);
  for(int k=0;k<3;k++){float f=float(k),r=W+.078-.03*f+(ridge(x+par.x*(.006+.006*f),2.1+f*.9,3.+f*5.7)-.5)*(.115-.03*f);if(k==2)r+=(N(vec2(x*150.,2.))-.5)*.008+(N(vec2(x*60.,5.))-.5)*.006;
   float m=smoothstep(-.0012,.0012,r-p.y);vec3 b=k==0?vec3(.36,.32,.35):k==1?vec3(.21,.26,.30):vec3(.055,.125,.15);
   float lit=exp(-(r-p.y)*70.)*exp(-abs(p.x-moon.x)*2.4);b+=vec3(1.,.7,.58)*lit*(.26-.07*f);b*=.9+.2*N(vec2(p.x*22.,p.y*60.+f*7.));
-  b=mix(b,fog,(.62-.2*f)*exp(-(p.y-W)*(24.+16.*f)));c=mix(c,b,m);}return c;}
+  b=mix(b,fog,(.62-.2*f)*exp(-(p.y-W)*(24.+16.*f)));c=mix(c,b,m);}
+ c=mix(c,vec3(.60,.50,.49),(.12+.20*N(vec2(x*4.+t*.025,p.y*24.-t*.01)))*exp(-pow((p.y-W-.014)*46.,2.)));return c;}
 void main(){vec2 p=gl_FragCoord.xy/res.y;vec3 c;
  if(p.y>W)c=above(p,1.);else{float d=W-p.y,z=1./(d+.018);float x=p.x-res.x/res.y*.5+par.x*.01;
-  vec2 u=vec2(x*z*2.2,z*1.6);float n1=F(u*vec2(.8,1.7)+vec2(t*.10,t*.34)),n2=N(u*vec2(2.6,6.)+vec2(-t*.25,t*.8));float w=(n1-.47)+.35*(n2-.5);
+  vec2 u=vec2(x*z*2.2,z*1.6);float n1=F(u*vec2(.8,1.7)+vec2(t*.10,t*.34)),n2=N(u*vec2(2.6,6.)+vec2(-t*.25,t*.8));float n3=N(u*vec2(6.5,15.)+vec2(t*.35,-t*1.3));float w=(n1-.47)+.35*(n2-.5)+.09*(n3-.5)*smoothstep(.01,.10,d);
   vec3 r=above(vec2(p.x+w*d*.35,W+d*1.15+abs(w)*d*.9+.001),0.);float fr=mix(.84,.40,smoothstep(0.,W,d));
   c=mix(vec3(.012,.075,.095),r,fr);c+=w*vec3(.10,.13,.13)*smoothstep(0.,.08,d);
   float g=exp(-pow((p.x-moon.x+w*.05)/(.05+moon.z*.42+d*.25),2.));float sp=smoothstep(.10,.34,w+.12*N(vec2(x*z*9.,z*14.+t*1.5)));
-  c+=vec3(1.,.82,.70)*g*sp*(.62-.9*d);c+=vec3(.8,.55,.47)*.32*exp(-d*70.);c*=1.-.45*smoothstep(.08,W,d);}
+  c+=vec3(1.,.82,.70)*g*sp*(.62-.9*d);
+  /* small broken glints, and a wide sheen under the moon */
+  float gl=N(vec2(x*z*24.+t*.5,z*34.-t*.8))*N(vec2(x*z*17.-t*.4,z*27.+t*.7));c+=vec3(1.,.93,.80)*smoothstep(.42,.86,gl)*(.015+g*g)*.42*smoothstep(0.,.02,d);
+  c+=vec3(.9,.66,.54)*.045*exp(-abs(p.x-moon.x)*2.6);
+  /* every lantern, and the boat's lamp, on the water: x, depth below the shore, brightness */
+  for(int k=0;k<7;k++){vec3 l=lan[k];if(l.z<.02)continue;float dx=p.x-l.x+w*(.018+d*.16),o=d-l.y,y=exp(-abs(o)*(o>0.?15.:24.)),wd=.007+.045*d;
+   c+=vec3(1.,.60,.28)*l.z*y*(exp(-dx*dx/(wd*wd))*(.30+.95*smoothstep(-.12,.22,w))*.62+.07*exp(-dx*dx*130.));}c+=vec3(.8,.55,.47)*.32*exp(-d*70.);c*=1.-.30*exp(-d*190.);c*=1.-.45*smoothstep(.08,W,d);}
  vec2 v=gl_FragCoord.xy/res-.5;c*=1.-.32*dot(v,v);c+=(H(gl_FragCoord.xy+fract(t))-.5)/170.;gl_FragColor=vec4(c,1.);}`;
-let paint3d=()=>{};
+let paint3d=()=>{},cam=[0,0];
+/* a slow uneven flame; each lantern drives its own reflection */
+const flame=(i,t)=>calm?.94:.90+.05*Math.sin(t*2.1+i*2.4)+.03*Math.sin(t*5.3+i*4.1)+.02*Math.sin(t*9.7+i*1.3);
+const lights=new Float32Array(21),lamps=[...document.querySelectorAll('.lan')].map(e=>[e,e.lastElementChild,getComputedStyle(e)]),glim=$('glim');
+function kindle(ms,h){const T=ms/1000;lamps.forEach(([e,svg,cs],i)=>{const r=e.getBoundingClientRect(),f=flame(i,T),up=.74-(r.top+r.height*.6)/h;svg.style.opacity=f.toFixed(3);lights[i*3]=(r.left+r.width/2)/h;lights[i*3+1]=Math.max(.004,up/1.15);lights[i*3+2]=cs.opacity*f*f*Math.min(1,r.width/17)*.95});
+ const b=glim.getBoundingClientRect(),f=flame(8,T),water=b.top+b.height*.624,lamp=b.top+b.height*.227;glim.style.opacity=(f*f).toFixed(3);lights[18]=(b.left+b.width*.8375)/h;lights[19]=Math.min(.21,(water*2-lamp)/h-.74);lights[20]=f*f*1.15}
 {const cv=$('gl'),g=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});let ok=false,U;
  if(g){const mk=(k,s)=>{const o=g.createShader(k);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.warn(g.getShaderInfoLog(o));return o},pr=g.createProgram();
   g.attachShader(pr,mk(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));g.attachShader(pr,mk(g.FRAGMENT_SHADER,FS));g.linkProgram(pr);ok=g.getProgramParameter(pr,g.LINK_STATUS);
-  if(ok){g.useProgram(pr);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(pr,0,'a');g.vertexAttribPointer(g.getAttribLocation(pr,'a'),2,g.FLOAT,false,0,0);U=n=>g.getUniformLocation(pr,n);U={res:U('res'),par:U('par'),moon:U('moon'),t:U('t')}}}
+  if(ok){g.useProgram(pr);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(pr,0,'a');g.vertexAttribPointer(g.getAttribLocation(pr,'a'),2,g.FLOAT,false,0,0);U=n=>g.getUniformLocation(pr,n);U={res:U('res'),par:U('par'),moon:U('moon'),t:U('t'),lan:U('lan')}}}
  let q=Math.min(devicePixelRatio||1,1.5),slow=0,prev=0;
  if(ok){$('scene').classList.add('lit');cv.addEventListener('webglcontextlost',()=>{ok=false;cv.hidden=true;$('scene').classList.remove('lit')});
   paint3d=(ms,px,py)=>{if(!ok)return;const w=innerWidth,h=innerHeight,W=Math.round(w*q),Hh=Math.round(h*q);if(cv.width!==W||cv.height!==Hh){cv.width=W;cv.height=Hh;g.viewport(0,0,W,Hh)}
    /* drop resolution on phones that can't keep up */
    const dt=ms-prev;prev=ms;if(dt>48&&dt<400){if(++slow>30&&q>.6){q*=.8;slow=0}}else if(slow>0)slow-=.5;
-   const r=$('moon').getBoundingClientRect();g.uniform2f(U.res,W,Hh);g.uniform2f(U.par,px,py);g.uniform3f(U.moon,(r.left+r.width/2+px*4)/h,1-(r.top+r.height/2+py*3)/h,r.width/2/h);g.uniform1f(U.t,ms/1000%3600);g.drawArrays(g.TRIANGLES,0,3)}}}
+   const r=$('moon').getBoundingClientRect();g.uniform2f(U.res,W,Hh);g.uniform2f(U.par,px,py);g.uniform3f(U.moon,(r.left+r.width/2+px*4)/h,1-(r.top+r.height/2+py*3)/h,r.width/2/h);g.uniform1f(U.t,ms/1000%3600);kindle(ms,h);g.uniform3fv(U.lan,lights);g.drawArrays(g.TRIANGLES,0,3)}}}
 
 /* ---- one light, one camera: everything leans the same gentle way ---- */
 {let tx=0,ty=0,x=0,y=0,last=0;const layers=[...document.querySelectorAll('.layer')],tilts=[...document.querySelectorAll('[data-t]')];
@@ -295,7 +320,66 @@ let paint3d=()=>{};
   for(const el of tilts){if(!el.offsetParent&&!el.getClientRects().length)continue;const k=+el.dataset.t;el.style.transform=`${el.dataset.base||''} rotateX(${(-y*k).toFixed(2)}deg) rotateY(${(x*k).toFixed(2)}deg)`}
   $('photo').style.setProperty('--sx',x.toFixed(3))};
  if(calm){const once=()=>{pose();paint3d(4e3,0,0)};once();addEventListener('resize',once);new MutationObserver(once).observe(document.body,{attributes:true,attributeFilter:['data-s']})}
- else{const loop=ms=>{requestAnimationFrame(loop);if(ms-last<30)return;last=ms;const ix=tx+Math.sin(ms/3100)*.22,iy=ty+Math.cos(ms/3700)*.18;x+=(ix-x)*.09;y+=(iy-y)*.09;pose();paint3d(ms,x,y)};requestAnimationFrame(loop)}}
+ else{const loop=ms=>{requestAnimationFrame(loop);if(ms-last<30)return;last=ms;const ix=tx+Math.sin(ms/3100)*.22,iy=ty+Math.cos(ms/3700)*.18;x+=(ix-x)*.09;y+=(iy-y)*.09;cam=[x,y];pose();paint3d(ms,x,y)};requestAnimationFrame(loop)}}
+
+/* ---- the night sky: three depths of stars and the shooting stars, drawn behind the moon, lanterns and boat ---- */
+{const cv=$('meteors'),m=cv.getContext('2d');let W=0,Hh=0,far=[],mid=[],near=[],M=[],sd=7,lite=0,heavy=0,prev=0,last=0,nextAt=0,rainAt=0,rain=null,dir=1;
+ const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},ss=(a,b,v)=>{v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)},mix=(a,b,k)=>a+(b-a)*k;
+ const tints=['255,247,236','214,230,240','255,221,190'];
+ const soft=(rgb,stops)=>{const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);for(const [o,a] of stops)r.addColorStop(o,`rgba(${rgb},${a})`);g.fillStyle=r;g.fillRect(0,0,64,64);return s};
+ const dots=tints.map(c=>soft(c,[[0,1],[.3,.92],[.62,.28],[1,0]])),halos=tints.map(c=>soft(c,[[0,.5],[.14,.2],[.4,.06],[1,0]])),gold=soft('255,214,150',[[0,.6],[.16,.24],[.45,.07],[1,0]]);
+ /* same seed every time, so a resize never reshuffles the sky */
+ const seed=()=>{sd=20270101;const k=Math.max(.8,Math.min(2.7,W*Hh/304500)),one=(r0,r1,a0,a1,band)=>{let x=rnd(),y=rnd()*.62;if(band&&rnd()<.42)y=Math.max(0,Math.min(.6,.5-x*.42+(rnd()+rnd()-1)*.15));const b=rnd()**2.6,c=rnd();
+   return{x,y,r:mix(r0,r1,b),a:mix(a0,a1,b),c:c<.6?0:c<.86?1:2,p1:rnd()*6.283,p2:rnd()*6.283,w1:6.283/(5+rnd()*9),w2:6.283/(2.3+rnd()*3.4),tw:.14+rnd()*.26}};
+  const list=(n,...a)=>Array.from({length:Math.round(n*k)},()=>one(...a));far=list(190,.34,.62,.2,.58,true);mid=list(48,.85,1.35,.42,.85);near=list(11,1.6,2.35,.78,1)};
+ const fit=()=>{const w=innerWidth,h=innerHeight;if(w===W&&h===Hh)return;const d=Math.min(devicePixelRatio||1,2);W=w;Hh=h;cv.width=W*d;cv.height=Hh*d;m.setTransform(d,0,0,d,0,0);seed()};
+
+ /* a shooting star follows a gently bending path; its tail is the stretch of path it has just crossed */
+ /* where the words and buttons are right now */
+ let zones=[],zoneAt=-1e9;const look=t=>{if(t-zoneAt<500)return;zoneAt=t;zones=[...document.querySelectorAll('main section:not([hidden]) :is(h1,h2,p,button)')].map(e=>{const r=e.getBoundingClientRect(),st=e.className==='star';return[r.left-(st?2:10),r.top-(st?2:6),r.right+(st?2:10),r.bottom+(st?2:6),st]}).filter(r=>r[2]-r[0]>24)};
+ const inside=(x,y,words)=>zones.some(z=>x>z[0]&&x<z[2]&&y>z[1]&&y<z[3]&&!(words&&z[4]));
+ function shoot(o={}){const u=R(),big=o.big??u>.91,small=!big&&(o.small??u<.55),L=o.L??(M.length?dir:dir=R()<.5?1:-1),reach=Math.min(W*.8,Hh*.62,620);let best,least=1e9;
+  /* try a few paths and keep the one that crosses the fewest words and stars */
+  for(let k=0;k<60&&least>0;k++){const an=o.an!=null?o.an+(k?(R()-.5)*.06:0):.3+R()*.42,x=(k?null:o.x)??(L>0?W*(-.06+R()*.62):W*(1.06-R()*.62)),y=(k?null:o.y)??Hh*(.01+R()*(k>5?.4:.29));
+   let go=reach*(big?.85+R()*.3:small?.26+R()*.26:.52+R()*.34);go=Math.min(go,Math.max(60,(Hh*.53-y)/Math.sin(an+.1)));const c={x,y,L,an,bend:(R()-.3)*.26,go};let hit=0;for(let i=0;i<=20;i++)if(inside(...at(c,i/20)))hit++;if(hit<least){least=hit;best=c}}
+  M.push({...best,t0:last+(o.late||0),d:big?1600+R()*500:small?520+R()*340:900+R()*520,lag:big?.56:small?.38:.47,w:big?1.4:small?.55+R()*.2:.85+R()*.3,a:(big?1:small?.36+R()*.3:.7+R()*.26)*(1-Math.min(.55,least*.05)),c:R()<.7?0:1})}
+ const at=(s,e)=>{const b=s.an+s.bend*e*.5;return[s.x+Math.cos(b)*s.L*s.go*e,s.y+Math.sin(b)*s.go*e]};
+ function trail(s,e0,e1,w,a){const n=14,p=[];for(let i=0;i<=n;i++)p.push(at(s,mix(e0,e1,i/n)));const [hx,hy]=p[n],[tx,ty]=p[0];if(Math.hypot(hx-tx,hy-ty)<2)return;
+  const g=m.createLinearGradient(tx,ty,hx,hy);g.addColorStop(0,'rgba(214,158,88,0)');g.addColorStop(.35,`rgba(226,174,104,${a*.12})`);g.addColorStop(.72,`rgba(246,205,142,${a*.42})`);g.addColorStop(.93,`rgba(255,235,203,${a*.85})`);g.addColorStop(1,`rgba(255,250,240,${a})`);m.fillStyle=g;m.beginPath();const back=[];
+  for(let i=0;i<=n;i++){const q=p[Math.min(n,i+1)],o=p[Math.max(0,i-1)],l=Math.hypot(q[0]-o[0],q[1]-o[1])||1,k=w*(i/n)**1.5*(i===n?.3:1),nx=-(q[1]-o[1])/l*k,ny=(q[0]-o[0])/l*k;m.lineTo(p[i][0]+nx,p[i][1]+ny);back.push([p[i][0]-nx,p[i][1]-ny])}
+  for(let i=n;i>=0;i--)m.lineTo(...back[i]);m.closePath();m.fill()}
+ function meteors(t){M=M.filter(s=>t-s.t0<s.d);m.globalCompositeOperation='lighter';
+  for(const s of M){const q=(t-s.t0)/s.d;if(q<=0)continue;const run=1-s.lag*.62,h=Math.min(1,q/run),e1=1-(1-h)**1.35,z=Math.max(0,q/run-s.lag),e0=Math.min(e1,1-(1-Math.min(1,z))**1.35),[x,y]=at(s,e1);
+   /* brightens, flares slightly, then burns out while the tail fades behind it */
+   const low=1-ss(.44,.58,y/Hh),lit=ss(0,.16,h)*(1+.22*Math.exp(-(((h-.72)/.09)**2)))*s.a*low,tail=lit*(1-ss(run*.86,1,q)),head=lit*(1-ss(run*.8,run*1.04,q));
+   trail(s,e0,e1,s.w,Math.min(1,tail));
+   /* the soft light around the tail: small blurred dots that shrink away from the head */
+   const g0=Math.max(e0,e1-(e1-e0)*.62),n=s.w<1?6:16;for(let i=1;i<=n;i++){const k=i/n,[gx,gy]=at(s,mix(g0,e1,k)),r=s.w*(1.5+k*4.2);m.globalAlpha=Math.min(1,tail)*k*k*.2;m.drawImage(gold,gx-r,gy-r,r*2,r*2)}m.globalAlpha=1;
+   if(head>.01){const r=s.w*8.5;m.globalAlpha=Math.min(1,head*.8);m.drawImage(gold,x-r,y-r,r*2,r*2);const k=s.w*1.75;m.globalAlpha=Math.min(1,head);m.drawImage(dots[0],x-k,y-k,k*2,k*2);m.globalAlpha=1;
+    const hz=Hh*.74;m.fillStyle=`rgba(255,232,212,${Math.min(1,head)*.1})`;for(let i=0;i<4;i++)m.fillRect(x-s.L*i*12-7,hz+(hz-y)*.3+i*3,14-i*2,1.1)}}
+  m.globalCompositeOperation='source-over'}
+
+ /* a shower shares one direction and fans out a little, as real ones do */
+ const shower=t=>{dir=R()<.5?1:-1;rain={left:9+(R()*6|0),at:t,an:.42+R()*.16}};
+ function plan(t){if(!nextAt){nextAt=t+1400+R()*1200;rainAt=t+24e3+R()*16e3}
+  if(rain){if(t>=rain.at){const x=dir>0?W*(-.08+R()*.78):W*(1.08-R()*.78),f=dir>0?x/W:1-x/W;shoot({L:dir,x,an:rain.an+(.4-f)*.22+(R()-.5)*.05,big:rain.left===4,small:R()<.5});rain.at=t+130+R()*R()*1100;if(--rain.left<1){rain=null;rainAt=t+55e3+R()*5e4;nextAt=t+5e3+R()*4e3}}}
+  else if(t>=rainAt)shower(t);else if(t>=nextAt){shoot();if(R()<.2)shoot({small:true,late:250+R()*500});nextAt=t+2600-Math.log(1-R()*.93)*2600}}
+
+ function stars(t,px,py,mx,my,mr){const T=t/1000;
+  const layer=(l,shift,drift,kind)=>{const ox=-px*shift+T*drift,oy=-py*shift*.5,span=W+40,step=kind===0&&lite?2:1;
+   for(let i=0;i<l.length;i+=step){const s=l[i],x=((s.x*span+ox)%span+span)%span-20,y=s.y*Hh+oy;
+    const d=Math.hypot(x-mx,y-my)/mr;if(d<1)continue;const lowdown=y/Hh,air=1-ss(.36,.6,lowdown);if(air<=.01)continue;
+    const tw=calm?1:1-s.tw*(1+.5*lowdown)*(.5+.32*Math.sin(T*s.w1+s.p1)+.18*Math.sin(T*s.w2+s.p2)),a=s.a*tw*air*mix(.25,1,ss(1,1.7,d))*(kind&&inside(x,y,true)?.22:1);
+    if(kind===2){const h=s.r*6.5;m.globalAlpha=a*.42;m.drawImage(halos[s.c],x-h,y-h,h*2,h*2)}
+    m.globalAlpha=a;if(kind){const r=s.r;m.drawImage(dots[s.c],x-r,y-r,r*2,r*2)}else{m.fillStyle=`rgb(${tints[s.c]})`;m.fillRect(x-s.r,y-s.r,s.r*2,s.r*2)}}};
+  layer(far,1.5,.05,0);layer(mid,4.5,.13,1);layer(near,9,.26,2);m.globalAlpha=1}
+
+ function paintSky(t,px,py){fit();look(t);m.clearRect(0,0,W,Hh);const r=$('moon').getBoundingClientRect(),lit=$('scene').classList.contains('lit')?1:0,mx=r.left+r.width/2+px*4*lit,my=r.top+r.height/2+py*3*lit,mr=r.width/2;
+  stars(t,px,py,mx,my,mr);if(M.length){meteors(t);m.globalCompositeOperation='destination-out';m.fillStyle='#000';m.beginPath();m.arc(mx,my,mr+.5,0,7);m.fill();m.globalCompositeOperation='source-over'}}
+ if(calm){const still=()=>{zoneAt=-1e9;paintSky(0,0,0)};still();addEventListener('resize',still);new MutationObserver(still).observe(document.body,{attributes:true,attributeFilter:['data-s']})}
+ else{const loop=t=>{requestAnimationFrame(loop);/* full speed only while something is falling */if(!M.length&&t-last<30)return;last=t;plan(t);paintSky(t,cam[0],cam[1]);
+   const dt=t-prev;prev=t;if(!lite&&dt>55&&dt<400&&++heavy>40)lite=1};requestAnimationFrame(loop)}
+ window.nightSky={shoot:o=>shoot(o),shower:()=>shower(last),paths:()=>M.map(s=>Array.from({length:21},(_,i)=>at(s,i/20))),zones:()=>zones}}
 
 /* sound can only begin after her first tap; browsers block it before that */
 let AC=null,B=null;
