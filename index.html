@@ -338,32 +338,36 @@ function kindle(ms,h){const T=ms/1000;lamps.forEach(([e,svg,cs],i)=>{const r=e.g
  /* where the words and buttons are right now */
  let zones=[],zoneAt=-1e9;const look=t=>{if(t-zoneAt<500)return;zoneAt=t;zones=[...document.querySelectorAll('main section:not([hidden]) :is(h1,h2,p,button)')].map(e=>{const r=e.getBoundingClientRect(),st=e.className==='star';return[r.left-(st?2:10),r.top-(st?2:6),r.right+(st?2:10),r.bottom+(st?2:6),st]}).filter(r=>r[2]-r[0]>24)};
  const inside=(x,y,words)=>zones.some(z=>x>z[0]&&x<z[2]&&y>z[1]&&y<z[3]&&!(words&&z[4]));
- function shoot(o={}){const u=R(),big=o.big??u>.91,small=!big&&(o.small??u<.55),L=o.L??(M.length?dir:dir=R()<.5?1:-1),reach=Math.min(W*.8,Hh*.62,620);let best,least=1e9;
+ function shoot(o={}){const u=R(),big=o.big??u>.86,small=!big&&(o.small??u<.4),L=o.L??(M.length?dir:dir=R()<.5?1:-1),reach=Math.min(W*1.08,Hh*.78,860);let best,least=1e9;
   /* try a few paths and keep the one that crosses the fewest words and stars */
-  for(let k=0;k<60&&least>0;k++){const an=o.an!=null?o.an+(k?(R()-.5)*.06:0):.3+R()*.42,x=(k?null:o.x)??(L>0?W*(-.06+R()*.62):W*(1.06-R()*.62)),y=(k?null:o.y)??Hh*(.01+R()*(k>5?.4:.29));
-   let go=reach*(big?.85+R()*.3:small?.26+R()*.26:.52+R()*.34);go=Math.min(go,Math.max(60,(Hh*.53-y)/Math.sin(an+.1)));const c={x,y,L,an,bend:(R()-.3)*.26,go};let hit=0;for(let i=0;i<=20;i++)if(inside(...at(c,i/20)))hit++;if(hit<least){least=hit;best=c}}
-  M.push({...best,t0:last+(o.late||0),d:big?1600+R()*500:small?520+R()*340:900+R()*520,lag:big?.56:small?.38:.47,w:big?1.4:small?.55+R()*.2:.85+R()*.3,a:(big?1:small?.36+R()*.3:.7+R()*.26)*(1-Math.min(.55,least*.05)),c:R()<.7?0:1})}
+  for(let k=0;k<90&&least>0;k++){const an=o.an!=null?o.an+(k?(R()-.5)*.06:0):.3+R()*.42,x=(k?null:o.x)??(L>0?W*(-.06+R()*.62):W*(1.06-R()*.62)),y=(k?null:o.y)??Hh*(.01+R()*(k>5?.4:.29));
+   let go=reach*(big?.85+R()*.3:small?.3+R()*.24:.56+R()*.32)*(k>45?.72:1);go=Math.min(go,Math.max(60,(Hh*.53-y)/Math.sin(an+.1)));const c={x,y,L,an,bend:(R()-.3)*.26,go};let hit=0;for(let i=0;i<=20;i++){const [a,b]=at(c,i/20);if(i>3&&(a<W*.03||a>W*.97))hit+=1.2;else if(inside(a,b,true))hit+=1;else if(inside(a,b))hit+=.3}if(hit<least){least=hit;best=c}}
+  M.push({...best,t0:last+(o.late||0),d:big?2500+R()*600:small?850+R()*400:1500+R()*600,lag:big?.8:small?.55:.7,w:(big?2.1:small?.8+R()*.2:1.25+R()*.4)*(W>800?1.3:1),a:(big?1:small?.5+R()*.28:.82+R()*.18)*(1-Math.min(.35,least*.035)),c:R()<.7?0:1})}
  const at=(s,e)=>{const b=s.an+s.bend*e*.5;return[s.x+Math.cos(b)*s.L*s.go*e,s.y+Math.sin(b)*s.go*e]};
- function trail(s,e0,e1,w,a){const n=14,p=[];for(let i=0;i<=n;i++)p.push(at(s,mix(e0,e1,i/n)));const [hx,hy]=p[n],[tx,ty]=p[0];if(Math.hypot(hx-tx,hy-ty)<2)return;
-  const g=m.createLinearGradient(tx,ty,hx,hy);g.addColorStop(0,'rgba(214,158,88,0)');g.addColorStop(.35,`rgba(226,174,104,${a*.12})`);g.addColorStop(.72,`rgba(246,205,142,${a*.42})`);g.addColorStop(.93,`rgba(255,235,203,${a*.85})`);g.addColorStop(1,`rgba(255,250,240,${a})`);m.fillStyle=g;m.beginPath();const back=[];
-  for(let i=0;i<=n;i++){const q=p[Math.min(n,i+1)],o=p[Math.max(0,i-1)],l=Math.hypot(q[0]-o[0],q[1]-o[1])||1,k=w*(i/n)**1.5*(i===n?.3:1),nx=-(q[1]-o[1])/l*k,ny=(q[0]-o[0])/l*k;m.lineTo(p[i][0]+nx,p[i][1]+ny);back.push([p[i][0]-nx,p[i][1]-ny])}
+ function trail(s,e0,e1,w,a){const n=26,p=[];for(let i=0;i<=n;i++)p.push(at(s,mix(e0,e1,i/n)));const [hx,hy]=p[n],[tx,ty]=p[0];if(Math.hypot(hx-tx,hy-ty)<2)return;
+  const g=m.createLinearGradient(tx,ty,hx,hy);g.addColorStop(0,'rgba(214,158,88,0)');g.addColorStop(.22,`rgba(226,174,106,${a*.2})`);g.addColorStop(.55,`rgba(246,204,140,${a*.55})`);g.addColorStop(.84,`rgba(255,228,184,${a*.9})`);g.addColorStop(.97,`rgba(255,246,230,${a})`);g.addColorStop(1,`rgba(255,250,240,${a})`);m.fillStyle=g;m.beginPath();const back=[];
+  for(let i=0;i<=n;i++){const q=p[Math.min(n,i+1)],o=p[Math.max(0,i-1)],l=Math.hypot(q[0]-o[0],q[1]-o[1])||1,k=w*(i/n)**1.35*(i===n?.35:1),nx=-(q[1]-o[1])/l*k,ny=(q[0]-o[0])/l*k;m.lineTo(p[i][0]+nx,p[i][1]+ny);back.push([p[i][0]-nx,p[i][1]-ny])}
   for(let i=n;i>=0;i--)m.lineTo(...back[i]);m.closePath();m.fill()}
  function meteors(t){M=M.filter(s=>t-s.t0<s.d);m.globalCompositeOperation='lighter';
   for(const s of M){const q=(t-s.t0)/s.d;if(q<=0)continue;const run=1-s.lag*.62,h=Math.min(1,q/run),e1=1-(1-h)**1.35,z=Math.max(0,q/run-s.lag),e0=Math.min(e1,1-(1-Math.min(1,z))**1.35),[x,y]=at(s,e1);
    /* brightens, flares slightly, then burns out while the tail fades behind it */
    const low=1-ss(.44,.58,y/Hh),lit=ss(0,.16,h)*(1+.22*Math.exp(-(((h-.72)/.09)**2)))*s.a*low,tail=lit*(1-ss(run*.86,1,q)),head=lit*(1-ss(run*.8,run*1.04,q));
-   trail(s,e0,e1,s.w,Math.min(1,tail));
+   trail(s,e0,e1,s.w*(1-.72*ss(run*.88,1,q)),Math.min(1,tail));
    /* the soft light around the tail: small blurred dots that shrink away from the head */
-   const g0=Math.max(e0,e1-(e1-e0)*.62),n=s.w<1?6:16;for(let i=1;i<=n;i++){const k=i/n,[gx,gy]=at(s,mix(g0,e1,k)),r=s.w*(1.5+k*4.2);m.globalAlpha=Math.min(1,tail)*k*k*.2;m.drawImage(gold,gx-r,gy-r,r*2,r*2)}m.globalAlpha=1;
-   if(head>.01){const r=s.w*8.5;m.globalAlpha=Math.min(1,head*.8);m.drawImage(gold,x-r,y-r,r*2,r*2);const k=s.w*1.75;m.globalAlpha=Math.min(1,head);m.drawImage(dots[0],x-k,y-k,k*2,k*2);m.globalAlpha=1;
-    const hz=Hh*.74;m.fillStyle=`rgba(255,232,212,${Math.min(1,head)*.1})`;for(let i=0;i<4;i++)m.fillRect(x-s.L*i*12-7,hz+(hz-y)*.3+i*3,14-i*2,1.1)}}
+   const g0=mix(e0,e1,.12),n=s.w<1?10:s.w<1.6?24:36;for(let i=1;i<=n;i++){const k=i/n,[gx,gy]=at(s,mix(g0,e1,k)),r=s.w*(2.4+k*6.2);m.globalAlpha=Math.min(1,tail)*k*k*.23;m.drawImage(gold,gx-r,gy-r,r*2,r*2)}m.globalAlpha=1;
+   if(head>.01){const r=s.w*13;m.globalAlpha=Math.min(1,head*.85);m.drawImage(gold,x-r,y-r,r*2,r*2);const k=s.w*2.1;m.globalAlpha=Math.min(1,head);m.drawImage(halos[0],x-k*2.4,y-k*2.4,k*4.8,k*4.8);m.drawImage(dots[0],x-k,y-k,k*2,k*2);m.globalAlpha=1;
+    const hz=Hh*.74;m.fillStyle=`rgba(255,224,178,${Math.min(1,head)*.15})`;for(let i=0;i<4;i++)m.fillRect(x-s.L*i*12-7,hz+(hz-y)*.3+i*3,14-i*2,1.1)}}
   m.globalCompositeOperation='source-over'}
 
  /* a shower shares one direction and fans out a little, as real ones do */
- const shower=t=>{dir=R()<.5?1:-1;rain={left:9+(R()*6|0),at:t,an:.42+R()*.16}};
- function plan(t){if(!nextAt){nextAt=t+1400+R()*1200;rainAt=t+24e3+R()*16e3}
-  if(rain){if(t>=rain.at){const x=dir>0?W*(-.08+R()*.78):W*(1.08-R()*.78),f=dir>0?x/W:1-x/W;shoot({L:dir,x,an:rain.an+(.4-f)*.22+(R()-.5)*.05,big:rain.left===4,small:R()<.5});rain.at=t+130+R()*R()*1100;if(--rain.left<1){rain=null;rainAt=t+55e3+R()*5e4;nextAt=t+5e3+R()*4e3}}}
-  else if(t>=rainAt)shower(t);else if(t>=nextAt){shoot();if(R()<.2)shoot({small:true,late:250+R()*500});nextAt=t+2600-Math.log(1-R()*.93)*2600}}
+ const shower=t=>{dir=R()<.5?1:-1;const n=26+(R()*9|0);rain={i:0,n,at:t,an:.40+R()*.16,run:2,great:[Math.round(n*.3),Math.round(n*.65),n-1]}};
+ let met=false;
+ function plan(t){if(!nextAt){nextAt=t+1200+R()*1000;rainAt=t+15e3+R()*8e3}
+  /* the first time she reaches the star page, a shower is never far away */
+  if(!met&&document.body.dataset.s==='stars'){met=true;if(!rain)rainAt=Math.min(rainAt,t+4500)}
+  if(rain){if(t>=rain.at){const g=rain.great.includes(rain.i),span=g?.42:.8,x=dir>0?W*(-.1+R()*span):W*(1.1-R()*span),f=dir>0?x/W:1-x/W;shoot({L:dir,x,an:rain.an+(.4-f)*.24+(R()-.5)*.06,big:g,small:R()<.3});
+    rain.at=t+(--rain.run>0?90+R()*170:(rain.run=4+(R()*4|0),420+R()*520));if(rain.i===rain.n-2)rain.at=t+750;if(++rain.i>=rain.n){rain=null;rainAt=t+42e3+R()*36e3;nextAt=t+5e3+R()*3e3}}}
+  else if(t>=rainAt)shower(t);else if(t>=nextAt){shoot();if(R()<.2)shoot({small:true,late:250+R()*500});nextAt=t+2300-Math.log(1-R()*.93)*2200}}
 
  function stars(t,px,py,mx,my,mr){const T=t/1000;
   const layer=(l,shift,drift,kind)=>{const ox=-px*shift+T*drift,oy=-py*shift*.5,span=W+40,step=kind===0&&lite?2:1;
